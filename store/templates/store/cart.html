@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <nav class="nav-links">
+                <a href="/">Home</a>
+                <a href="/orders/">My Orders</a>
+                <a href="/cart/" class="active">Cart</a>
+                {% if user.is_authenticated %}
+                    <a href="/logout/" class="logout-btn">Logout</a>
+                {% else %}
+                    <a href="/login/">Login</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h1 class="section-title">Your Shopping Cart</h1>
+
+        <div class="cart-wrapper">
+            {% if products %}
+                <div class="product-grid">
+                    {% for product in products %}
+                    <div class="product-card">
+                        <div class="product-image-wrapper">
+                            <img src="{{ product.image }}" alt="{{ product.name }}">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">{{ product.name }}</h3>
+                            <p class="product-price">₹{{ product.price }}</p>
+                            <div class="product-actions">
+                                <a href="/remove-from-cart/{{ product.id }}/">
+                                    <button type="button" class="btn btn-danger">Remove</button>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="cart-summary-actions">
+                    <a href="/" class="btn btn-secondary">Continue Shopping</a>
+                    <a href="/checkout/" class="btn btn-primary">Place Order (Total: ₹{{ total }})</a>
+                </div>
+            {% else %}
+                <div class="empty-cart-state">
+                    <p>Your shopping cart is currently empty.</p>
+                    <a href="/" class="btn btn-primary" style="display:inline-flex; width:auto; margin-top:16px; padding:0 24px;">Shop Products</a>
+                </div>
+            {% endif %}
+        </div>
+    </main>
+
+</body>
+</html>

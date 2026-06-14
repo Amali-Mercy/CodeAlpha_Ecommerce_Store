@@ -1,0 +1,59 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - ShopAlpha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <nav class="nav-links">
+                <a href="/">Home</a>
+                <a href="/orders/" class="active">My Orders</a>
+                <a href="/cart/">Cart</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="success-screen-wrapper">
+        <div class="success-card">
+            <div class="success-icon">🎉</div>
+            <h1>Order Placed Successfully!</h1>
+            <p class="order-number-tag">Thank you for your purchase. Your order identifier is: <strong>#{{ order.id }}</strong></p>
+
+            <hr class="divider">
+
+            <div class="receipt-manifest">
+                <h3>Order Manifest Summary</h3>
+                <ul class="receipt-items-list">
+                    {% for item in order.items.all %}
+                    <li>
+                        <span class="manifest-item-name">{{ item.quantity }} x {{ item.product.name }}</span>
+                        <span class="manifest-item-cost">₹{{ item.price_at_purchase }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                <hr class="divider-subtle">
+
+                <div class="receipt-grand-total">
+                    <span>Grand Total paid</span>
+                    <span class="final-price-value">₹{{ order.total_amount }}</span>
+                </div>
+            </div>
+
+            <div class="success-actions">
+                <a href="/" class="btn btn-primary">Continue Browsing Products</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

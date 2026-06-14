@@ -1,0 +1,75 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - ShopAlpha</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'store/style.css' %}">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="nav-container">
+            <nav class="nav-links">
+                <a href="/">Home</a>
+                <a href="/orders/" class="active">My Orders</a>
+                <a href="/cart/">Cart</a>
+                {% if user.is_authenticated %}
+                    <a href="/logout/" class="logout-btn">Logout</a>
+                {% else %}
+                    <a href="/login/">Login</a>
+                {% endif %}
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <h1 class="section-title">Your Purchase History</h1>
+
+        <div class="orders-list-wrapper">
+            {% for order in orders %}
+            <div class="order-history-card">
+                <div class="order-card-header">
+                    <div class="order-meta-info">
+                        <strong>Order #{{ order.id }}</strong>
+                        <p class="order-date-stamp">Placed on: {{ order.created_at|date:"F d, Y" }}</p>
+                    </div>
+                    <div class="order-status-badge-container">
+                        {% if order.status == 'Completed' %}
+                            <span class="status-badge status-completed">{{ order.status }}</span>
+                        {% elif order.status == 'Cancelled' %}
+                            <span class="status-badge status-cancelled">{{ order.status }}</span>
+                        {% else %}
+                            <span class="status-badge status-pending">{{ order.status }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <ul class="order-manifest-items">
+                    {% for item in order.items.all %}
+                    <li class="manifest-item-row">
+                        <span>{{ item.quantity }} x {{ item.product.name }}</span>
+                        <span class="manifest-item-price">₹{{ item.price_at_purchase }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+
+                <div class="order-card-footer">
+                    Total Price Paid: <span class="order-final-value">₹{{ order.total_amount }}</span>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-cart-state">
+                <p>You haven't placed any orders yet.</p>
+                <a href="/" class="btn btn-primary empty-state-cta">Browse Store</a>
+            </div>
+            {% endfor %}
+        </div>
+    </main>
+
+</body>
+</html>
